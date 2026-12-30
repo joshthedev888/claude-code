@@ -61,6 +61,9 @@ a link. A link swapped in between by a process already writing the folder isn't
 covered. A file that cannot be read (missing, over 4 MiB, a network path) holds nothing, and
 the call goes on. One that the engine could not hold as its rules checked it (`UNHELD`, `RULES_MOVED`) is
 refused, in words of its own.
+A quoted value of several words, or a heredoc with a quoted closing word, after
+`--text`, `--message`, `--body`, `--comment`, `--description` or `--title` is
+prose, and names no script.
 
 A line only touches files where every command starts with git or another of
 `TOUCH_WORDS` (`gh`, `cat`, `sed`, `mv`, `chmod`, linters, formatters, test runners,

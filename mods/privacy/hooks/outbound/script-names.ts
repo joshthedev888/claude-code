@@ -56,6 +56,14 @@ const HIDES_A_COMMAND =
 export const ENDS_A_PATH = /\\(?=[;|&\n"])/
 
 /**
+ * A long option that takes prose, followed by a quoted value of several words, or
+ * by `-` and a heredoc whose closing word is quoted. Nothing in either runs: a
+ * value with `$` or a backtick, and an unquoted heredoc, are not matched.
+ */
+export const PROSE_VALUE =
+  /(?<=\s--(?:text|message|body|comment|description|title)(?:=|[ \t]+))(?:"(?=[^"$`\\]*\s)[^"$`\\]*"|'(?=[^']*\s)[^']*'|-[ \t]*<<-?[ \t]*(["'])(\w+)\1[ \t]*\n(?:[^]*?\n)??[ \t]*\2(?=\r?\n|$))/g
+
+/**
  * How many files one line reads, since each read copies up to 4 MiB.
  */
 const MOST_SCRIPTS = 8

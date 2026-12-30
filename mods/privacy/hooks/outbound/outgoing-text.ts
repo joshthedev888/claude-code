@@ -36,13 +36,13 @@ export const MCP_TOOL = /^mcp__/
  *
  * @param input the tool call's input
  * @param field the field's name
- * @param without what to take out of it first, if it is a string
+ * @param without what to take out of it first, in order, if it is a string
  * @returns its text, from textOf, empty if the input lacks it
  */
 export function fieldText(
   input: unknown,
   field: string,
-  without?: RegExp,
+  ...without: RegExp[]
 ): string {
   const value =
     typeof input === 'object' && input !== null
@@ -50,8 +50,8 @@ export function fieldText(
       : undefined
 
   return textOf(
-    without !== undefined && typeof value === 'string'
-      ? value.replace(without, ' ')
+    typeof value === 'string'
+      ? without.reduce((text, pattern) => text.replace(pattern, ' '), value)
       : value,
   )
 }

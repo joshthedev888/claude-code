@@ -38,7 +38,12 @@ export function register(on: On, options: PluginOptions): void {
       ? text
       : Outbound.onlyTouches(e.tool, e.input)
         ? ''
-        : Outbound.fieldText(e.input, 'command', Outbound.GIT_COMMAND)
+        : Outbound.fieldText(
+            e.input,
+            'command',
+            Outbound.GIT_COMMAND,
+            Outbound.PROSE_VALUE,
+          )
     const scripts = shells.includes(e.tool) ? Outbound.scriptNames(line) : []
 
     if (scripts.length === 0 && !Outbound.mayHoldAddress(text)) {
